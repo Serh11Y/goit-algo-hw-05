@@ -1,26 +1,25 @@
-def caching_fibonacci(n, cache={}):                       # приклад викоринання кешу побачив на уроці ментора до модуля 5, там було схоже але по факторіалу    
+def caching_fibonacci(): # переробив зовнішню функцію, щоб було без аргументів, як у прикладі використання
+    cache = {}           # кеш створив словником окремо, а не через аргумент функції            
     def fibonacci(n):
-        if n <= 0: return 0                               # згіднго із шаблоном-псевдокодом при від'ємних треба виводити 0 тож, нехай так і буде
+        if n <= 0: return 0  
         elif n == 1: return 1
         elif n in cache: 
             return cache[n]
-        else: cache[n] = fibonacci(n - 1) + fibonacci(n - 2)   
-        # result = cache[n]                               # занотовані рядки використовував для перевірки етапів роботи завдання та коригування процесу 
-        # print(f"що всередині в словника cache на даний момент: {cache.items()}")
-        # print('{} іще не у кеші {}'.format(n, result))
-        return cache[n]
-    return fibonacci(n)
+        else: cache[n] = fibonacci(n - 1) + fibonacci(n - 2)  
+# функція fibonacci повертає число із кешу, як і було в завданні п. 2
+        return cache[n] 
+# функція caching_fibonacci повертає своїм ретюрном саме функцію fibonacci як і було в завданні в п.1    
+    return fibonacci(n) # тому тут нічого так і не змінив із ретюрном. не зрозумів що не так
  
-while True:                                              # намагався додати інтерактиву трохи, але заплутався поки робив і мало не поламав усе..
+while True:                                 
     user_input = input("Введіть значення n як ціле число (або Enter / 'exit' для виходу): ").strip()
     if user_input == "" or user_input.lower() == "exit":
         break
     try: 
         n = int(user_input)
-        fib = caching_fibonacci(n)
-        print(f'результат роботи caching_fibonacci для введеного числа {n}: "{fib}" ')
-    except RecursionError: print("друже, вийде занадто велике число, пробач але я пас..") 
+        fib = caching_fibonacci()
+        print(f'для числа {n}: "{fib}"')
+    except RecursionError: print("занадто велике число для обрахунку") 
     except ValueError:
-        print("Введено не ціле число, або не число взагалі.. ну короче там щось не так — вихід із програми.")
+        print("Введено не ціле число, або не число взагалі.. вихід із програми.")
         break   
-print("дякую що завітали, приходьте іще :) ")
