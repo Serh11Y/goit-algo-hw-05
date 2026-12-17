@@ -1,16 +1,14 @@
-def caching_fibonacci(): # переробив зовнішню функцію, щоб було без аргументів, як у прикладі використання
-    cache = {}           # кеш створив словником окремо, а не через аргумент функції            
+def caching_fibonacci():  # все було зроблено як у зразку, крім одного моменту
+    cache = {}            # в ретюрн треба було повертати вказівник на функцію взагалі без дужок
     def fibonacci(n):
         if n <= 0: return 0  
         elif n == 1: return 1
         elif n in cache: 
             return cache[n]
         else: cache[n] = fibonacci(n - 1) + fibonacci(n - 2)  
-# функція fibonacci повертає число із кешу, як і було в завданні п. 2
         return cache[n] 
-# функція caching_fibonacci повертає своїм ретюрном саме функцію fibonacci як і було в завданні в п.1    
-    return fibonacci(n) # тому тут нічого так і не змінив із ретюрном. не зрозумів що не так
- 
+    return fibonacci      # оскільки я спочатку повертав із дужками то мусив додати "n", бо не працювало.. 
+
 while True:                                 
     user_input = input("Введіть значення n як ціле число (або Enter / 'exit' для виходу): ").strip()
     if user_input == "" or user_input.lower() == "exit":
@@ -18,7 +16,11 @@ while True:
     try: 
         n = int(user_input)
         fib = caching_fibonacci()
-        print(f'для числа {n}: "{fib}"')
+        print(fib(5))   
+        print(fib(10))  
+        print(fib(15))
+        # переробив вивід таким чином щоб введений аргумент "n" передавався до "fib"
+        print(f'результат виконання функції для "fib" = {fib(n)}') 
     except RecursionError: print("занадто велике число для обрахунку") 
     except ValueError:
         print("Введено не ціле число, або не число взагалі.. вихід із програми.")

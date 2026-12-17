@@ -3,14 +3,14 @@ def input_error(func):
         try:
             return func(*args, **kwargs)
         except ValueError:
-            return "Enter the arguments for the command" # а отак коректно ретюкрнити?  
-        except KeyError:                                 # чому через "print" не можна, а отак можна?
-            return "Enter the arguments for the command" # в обох випадках крім строки нічого наче не вертається
-        except IndexError:                               # дякую 
-            return "Enter the arguments for the command" 
+            return "Let's try again. Something went wrong" 
+        except KeyError:                                  # щодо "print" все ясно, дякую за пояснення
+            return "Enter the arguments for the command"  # я якраз не міг розуміти звідки той None у виведенні програми береться...
+        except IndexError:                               
+            return "there's a misunderstanding — there might be a typo" 
     return inner            
 
-@input_error                                             # обгорнув декораторами 4 функції
+@input_error                                           
 def parse_input(user_input):                     
     cmd, *args = user_input.split()
     cmd = cmd.strip().lower()
